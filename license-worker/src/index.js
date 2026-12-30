@@ -15,7 +15,7 @@ const randomCode = () => {
 async function session(request, env) {
   const raw=(request.headers.get("Authorization")||"").replace(/^Bearer\s+/i,"");
   if(!raw) return null;
-  const row=await env.DB.prepare("SELECT s.role,s.expires_at,s.revoked FROM sessions s WHERE s.token_hash=?").bind(await hash(raw)).first();
+  const row=await env.DB.prepare("SELECT s.role,s.card_id,s.expires_at,s.revoked FROM sessions s WHERE s.token_hash=?").bind(await hash(raw)).first();
   if(!row||row.revoked||row.expires_at<Date.now()) return null;
   return row;
 }
